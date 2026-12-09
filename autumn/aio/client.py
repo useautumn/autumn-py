@@ -30,7 +30,7 @@ if TYPE_CHECKING:
         TrackParams,
     )
 
-__all__ = ("AsyncClient", )
+__all__ = ("AsyncClient",)
 
 
 class AsyncClient(Client):

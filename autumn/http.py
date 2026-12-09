@@ -74,7 +74,9 @@ class HTTPClient:
                 if 500 <= resp.status_code <= 504:
                     if attempt == max_attempts - 1:
                         raise AutumnHTTPError(
-                            retry_error, "max_retries_reached", resp.status_code
+                            retry_error,
+                            "max_retries_reached",
+                            resp.status_code,
                         )
                     raise _RetryRequestError()
 

@@ -17,7 +17,9 @@ class Response(BaseModel):
 def test_sync_server_retries(monkeypatch, statuses):
     client = HTTPClient("https://example.test", "v1", "test", attempts=2)
     responses = [
-        SimpleNamespace(status_code=status, json=Mock(return_value={"ok": True}))
+        SimpleNamespace(
+            status_code=status, json=Mock(return_value={"ok": True})
+        )
         for status in statuses
     ]
     request = Mock(side_effect=responses)
@@ -27,7 +29,9 @@ def test_sync_server_retries(monkeypatch, statuses):
 
     try:
         if statuses[-1] == 200:
-            assert client.request("GET", "/test", Response) == Response(ok=True)
+            assert client.request("GET", "/test", Response) == Response(
+                ok=True
+            )
         else:
             with pytest.raises(AutumnHTTPError) as exc:
                 client.request("GET", "/test", Response)
@@ -59,7 +63,9 @@ async def test_async_server_retries(monkeypatch, statuses):
     monkeypatch.setattr("autumn.aio.http.asyncio.sleep", sleep)
 
     if statuses[-1] == 200:
-        assert await client.request("GET", "/test", Response) == Response(ok=True)
+        assert await client.request("GET", "/test", Response) == Response(
+            ok=True
+        )
     else:
         with pytest.raises(AutumnHTTPError) as exc:
             await client.request("GET", "/test", Response)
