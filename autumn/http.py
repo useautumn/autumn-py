@@ -64,6 +64,7 @@ class HTTPClient:
         url = self._build_url(self.base_url, self.version, path)
 
         max_attempts = self.attempts
+        retry_error = f"Max retries reached for {method} {path}"
         backoff = ExponentialBackoff()
         for attempt in range(max_attempts):
             try:
@@ -71,6 +72,12 @@ class HTTPClient:
                     method, url, headers=self._headers, **kwargs
                 )
                 if 500 <= resp.status_code <= 504:
+                    if attempt == max_attempts - 1:
+                        raise AutumnHTTPError(
+                            retry_error,
+                            "max_retries_reached",
+                            resp.status_code,
+                        )
                     raise _RetryRequestError()
 
                 data = resp.json()
@@ -90,8 +97,7 @@ class HTTPClient:
                 return _build_model(type_, data)
 
         # We should never get here. This is to appease type checkers.
-        msg = f"Max retries reached for {method} {path}"
-        raise AutumnHTTPError(msg, "max_retries_reached", 500)
+        raise AutumnHTTPError(retry_error, "max_retries_reached", 500)
 
     def close(self):
         if self.session is not None:
