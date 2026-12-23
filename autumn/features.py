@@ -70,15 +70,8 @@ class Features(Generic[T_HttpClient]):
         :class:`~autumn.models.response.Empty`
             This is a placeholder type. Treat it as :class:`None`.
         """
-        payload = _build_payload(
-            locals(), Features.set_usage, ignore={"customer_id"}
-        )
-        return self._http.request(
-            "POST",
-            f"/customers/{customer_id}/balances",
-            Empty,
-            json=payload,
-        )
+        payload = _build_payload(locals(), Features.set_usage)
+        return self._http.request("POST", "/usage", Empty, json=payload)
 
     @overload
     def set_balances(
