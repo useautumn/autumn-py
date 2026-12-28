@@ -21,6 +21,7 @@ class ProductStatus(str, Enum):
     EXPIRED = "expired"
     TRIALING = "trialing"
     SCHEDULED = "scheduled"
+    PAST_DUE = "past_due"
 
 
 class FeatureType(str, Enum):
@@ -28,6 +29,7 @@ class FeatureType(str, Enum):
     CONTINUOUS_USE = "continuous_use"
     SINGLE_USE = "single_use"
     BOOLEAN = "boolean"
+    CREDIT_SYSTEM = "credit_system"
 
 
 class CustomerInvoice(BaseModel):
@@ -41,7 +43,7 @@ class CustomerInvoice(BaseModel):
 
 class CustomerFeature(BaseModel):
     id: str
-    name: str
+    name: Optional[str] = None
     unlimited: Optional[bool] = None
     type: Optional[FeatureType] = None
     interval: Optional[ProductItemInterval] = None

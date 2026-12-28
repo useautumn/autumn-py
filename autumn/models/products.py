@@ -19,6 +19,8 @@ __all__ = (
 
 class FreeTrialDuration(str, Enum):
     DAY = "day"
+    MONTH = "month"
+    YEAR = "year"
 
 
 class UsageModel(str, Enum):
@@ -75,6 +77,8 @@ class ProductScenario(str, Enum):
     UPGRADE = "upgrade"
     DOWNGRADE = "downgrade"
     CANCEL = "cancel"
+    EXPIRED = "expired"
+    PAST_DUE = "past_due"
 
 
 class Product(BaseModel):

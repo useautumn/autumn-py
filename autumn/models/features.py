@@ -24,11 +24,11 @@ class FeaturePreview(BaseModel):
 
 
 class Entity(BaseModel):
-    id: str
-    name: str
-    customer_id: str
+    id: Optional[str] = None
+    name: Optional[str] = None
+    customer_id: Optional[str] = None
     created_at: int
     env: str
-    products: List[CustomerProduct]
-    features: Dict[str, CustomerFeature]
+    products: Optional[List[CustomerProduct]] = None
+    features: Optional[Dict[str, CustomerFeature]] = None
     invoices: Optional[List[CustomerInvoice]] = None
