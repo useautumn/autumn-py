@@ -33,8 +33,8 @@ class CheckResponse(BaseModel):
 
 
 class TrackResponse(BaseModel):
-    id: str
-    code: str
+    id: Optional[str] = None
+    code: Optional[str] = None
     customer_id: str
     feature_id: Optional[str] = None
     event_name: Optional[str] = None
